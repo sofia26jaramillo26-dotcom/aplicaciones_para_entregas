@@ -55,7 +55,7 @@
         .main-layout {
             display: flex;
             flex: 1;
-            overflow: hidden;  /* evita scroll doble, cada panel controla su overflow */
+            overflow: hidden;
             background: #e9f0f5;
         }
 
@@ -88,13 +88,14 @@
             display: flex;
             flex-direction: column;
             gap: 0.6rem;
+            overflow-y: auto;
         }
 
         .tab-button {
             background: transparent;
             border: none;
             color: #d2e7ee;
-            font-size: 1.2rem;
+            font-size: 1.1rem;
             padding: 0.9rem 1.5rem;
             margin: 0 0.5rem;
             text-align: left;
@@ -110,7 +111,7 @@
 
         .tab-button i { 
             font-style: normal;
-            font-size: 1.5rem; 
+            font-size: 1.4rem; 
             min-width: 30px;
             color: #7bc4a3;
         }
@@ -139,7 +140,6 @@
             transition: background 0.2s;
         }
 
-        /* tarjeta o caja que muestra la info de la pestaña activa */
         .card-content {
             background: white;
             border-radius: 32px 16px 32px 16px;
@@ -156,7 +156,53 @@
             to   { opacity: 1; transform: translateY(0); }
         }
 
-        /* Estilo especial para el cuadro de comandos (clase 9) */
+        /* Estilos para los documentos embebidos (PDFs) */
+        .doc-container {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+        }
+        .doc-container h2 { color: #134b46; border-bottom: 2px solid #a1e6ca; padding-bottom: 0.5rem; margin-bottom: 1rem; margin-top: 2rem; }
+        .doc-container h3 { color: #226653; margin-top: 1.5rem; margin-bottom: 0.5rem; }
+        .doc-container p { margin-bottom: 1rem; text-align: justify; }
+        .doc-container pre {
+            background: #1d2f3a;
+            color: #a3f5d4;
+            padding: 1rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-size: 0.9rem;
+            border-left: 4px solid #61b39c;
+            margin: 1rem 0;
+            white-space: pre-wrap;
+        }
+        .doc-container code {
+            font-family: 'Fira Code', 'Consolas', monospace;
+        }
+        .doc-section { margin-bottom: 2rem; }
+
+        /* Submenú interno para los PDFs */
+        .internal-submenu {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 1rem;
+        }
+        .internal-submenu button {
+            background: #e9f0f5;
+            border: 1px solid #bcd;
+            padding: 0.6rem 1.2rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 500;
+            color: #2c3e50;
+            transition: all 0.2s;
+        }
+        .internal-submenu button:hover { background: #d0efe0; border-color: #7bc4a3; }
+        .internal-submenu button.active-sub { background: #226653; color: white; border-color: #226653; }
+
+        /* Otros estilos existentes */
         .comandos-cuadro {
             background: #1d2f3a;
             border-radius: 28px;
@@ -173,7 +219,6 @@
             gap: 1.2rem 2.2rem;
             margin: 1.5rem 0 0 0;
         }
-
         .comandos-cuadro span {
             background: #09222b;
             padding: 0.5rem 1.6rem;
@@ -182,18 +227,9 @@
             box-shadow: 0 4px 0 #0e3f3f;
             color: #c3ffe7;
             font-size: 1.5rem;
-            letter-spacing: 0.5px;
-            transition: 0.1s linear;
-            display: inline-block;
+            cursor: pointer;
+            user-select: none;
         }
-
-        .comandos-cuadro span:hover {
-            background: #124f53;
-            transform: scale(1.02);
-            border-left-color: #f7e05e;
-        }
-
-        /* pestañas adicionales (placeholder visual) */
         .placeholder-tab {
             color: #154353;
             font-size: 2rem;
@@ -204,41 +240,24 @@
             border-radius: 60px 16px 60px 16px;
             border: 2px dashed #39856b;
         }
+        .placeholder-tab p { font-size: 1.3rem; color: #2d6c5a; margin-top: 1rem; }
 
-        .placeholder-tab p {
-            font-size: 1.3rem;
-            color: #2d6c5a;
-            margin-top: 1rem;
-        }
-
-        /* Pie de página minimalista */
-        .app-footer {
-            background: #0c2935;
-            color: #749e9e;
-            text-align: center;
-            font-size: 0.9rem;
-            padding: 0.5rem;
-            border-top: 1px solid #25665c;
-        }
-
-        /* Responsive básico */
-        @media (max-width: 700px) {
-            .sidebar { width: 200px; }
-            .tab-button { font-size: 1rem; padding: 0.7rem 0.8rem; }
-            .comandos-cuadro { font-size: 1.2rem; padding: 1.2rem; }
-        }
+        /* Scrollbar personalizado */
+        .content-panel::-webkit-scrollbar { width: 12px; }
+        .content-panel::-webkit-scrollbar-track { background: #c9e2db; }
+        .content-panel::-webkit-scrollbar-thumb { background: #27735e; border-radius: 10px; border: 2px solid #c6ede2; }
     </style>
 </head>
 <body>
-    <!-- CABECERA CON TÍTULO PRINCIPAL Y SUBTÍTULO CENTRADO -->
+    <!-- CABECERA -->
     <header class="app-header">
         <h1>curso de programación bio python</h1>
         <div class="subtitulo">Sofia Jaramillo</div>
     </header>
 
-    <!-- ESTRUCTURA PRINCIPAL: MENÚ LATERAL + CONTENIDO DERECHO -->
+    <!-- ESTRUCTURA PRINCIPAL -->
     <div class="main-layout">
-        <!-- MENÚ LATERAL IZQUIERDO (con pestañas) -->
+        <!-- MENÚ LATERAL IZQUIERDO -->
         <aside class="sidebar">
             <div class="sidebar-header">📚 temas</div>
             <nav class="sidebar-nav" id="menuNavegacion">
@@ -254,118 +273,215 @@
                 <button class="tab-button" data-tab="ejemplos">
                     <i>📋</i> ejemplos bio
                 </button>
+                <!-- NUEVA PESTAÑA AGREGADA AQUÍ -->
+                <button class="tab-button" data-tab="entrega2027">
+                    <i>📅</i> Entrega viernes 27 de febrero de 2027
+                </button>
             </nav>
             <div style="padding: 1rem 1.5rem; font-size:0.9rem; color:#5f9d92; border-top: 1px solid #30665a;">
                 Python · bio · 2025
             </div>
         </aside>
 
-        <!-- SECCIÓN DERECHA: contenido variable según pestaña -->
+        <!-- SECCIÓN DERECHA -->
         <main class="content-panel" id="contenidoDinamico">
-            <!-- Aquí se inyecta el HTML mediante JS. Por defecto cargaremos 'clase9' -->
+            <!-- Contenido dinámico -->
         </main>
     </div>
 
-    <!-- PEQUEÑO FOOTER (opcional, no estorba) -->
     <footer class="app-footer">
         BIO python · ejercicios · Sofia Jaramillo
     </footer>
 
     <script>
         (function() {
-            // Elementos del DOM
             const menuBotones = document.querySelectorAll('.tab-button');
             const contenidoPanel = document.getElementById('contenidoDinamico');
 
-            // Función que renderiza el contenido basado en la pestaña elegida
+            // Contenido de los PDFs (Resumido y formateado para lectura)
+            const pdf1Content = `
+                <div class="doc-container">
+                    <h2>Guía Rápida de Condicionales en Python</h2>
+                    <p><em>Resumen Técnico - 27 de febrero de 2026</em></p>
+                    <p>Este documento presenta un resumen conciso de los diferentes tipos de estructuras condicionales disponibles en Python.</p>
+                    
+                    <div class="doc-section">
+                        <h3>1. Condicionales Básicos</h3>
+                        <p><strong>If simple:</strong> Evalúa una condición y ejecuta un bloque si es verdadera.</p>
+                        <pre><code>edad = 18
+if edad >= 18:
+    print("Eres mayor de edad")</code></pre>
+                        
+                        <p><strong>If-else:</strong> Proporciona una alternativa cuando la condición es falsa.</p>
+                        <pre><code>temperatura = 25
+if temperatura > 30:
+    print("Hace calor")
+else:
+    print("Temperatura agradable")</code></pre>
+
+                        <p><strong>If-elif-else:</strong> Evalúa múltiples condiciones en secuencia.</p>
+                        <pre><code>nota = 85
+if nota >= 90: calificacion = "A"
+elif nota >= 80: calificacion = "B"
+elif nota >= 70: calificacion = "C"
+else: calificacion = "F"</code></pre>
+                    </div>
+
+                    <div class="doc-section">
+                        <h3>2. Condicionales Anidados</h3>
+                        <p>Condicionales dentro de otros condicionales. Se recomienda evitar anidamientos profundos usando operadores lógicos.</p>
+                        <pre><code># Ejemplo de buen uso
+if usuario == "admin" and contrasena == "1234":
+    print("Acceso concedido")</code></pre>
+                    </div>
+
+                    <div class="doc-section">
+                        <h3>3. Operadores</h3>
+                        <p><strong>Comparación:</strong> ==, !=, >, <, >=, <=</p>
+                        <p><strong>Lógicos:</strong> and, or, not</p>
+                    </div>
+
+                    <div class="doc-section">
+                        <h3>4. Estructuras de Datos y Valores Vacíos</h3>
+                        <p>Verificación de pertenencia en listas o diccionarios.</p>
+                        <pre><code>if "manzana" in frutas: print("Manzana está en la lista")</code></pre>
+                        <p>Python evalúa como False: None, False, Cero, Colecciones vacías.</p>
+                    </div>
+                    
+                    <div class="doc-section">
+                        <h3>5. Operador Ternario</h3>
+                        <pre><code>mensaje = "Mayor" if edad >= 18 else "Menor"</code></pre>
+                    </div>
+
+                    <div class="doc-section">
+                        <h3>6. Match-Case (Python 3.10+)</h3>
+                        <pre><code>match comando.split():
+    case ["saludar", nombre]: print(f"Hola, {nombre}!")
+    case _: print("Comando no reconocido")</code></pre>
+                    </div>
+                </div>
+            `;
+
+            const pdf2Content = `
+                <div class="doc-container">
+                    <h2>Operaciones con Matrices en Python</h2>
+                    <p><em>Guía práctica para la manipulación de matrices - 27 de febrero de 2026</em></p>
+                    
+                    <div class="doc-section">
+                        <h3>Requisitos e Importación</h3>
+                        <pre><code>pip install numpy
+import numpy as np</code></pre>
+                    </div>
+
+                    <div class="doc-section">
+                        <h3>Creación de Matrices</h3>
+                        <p><strong>Método manual:</strong> Ingreso elemento por elemento.</p>
+                        <p><strong>Método por filas:</strong> Ingreso de listas completas por fila.</p>
+                        <pre><code># Ingreso por filas
+filas = int(input("Número de filas: "))
+# ... lógica de ingreso ...
+matriz = np.array(lista_datos)</code></pre>
+                    </div>
+
+                    <div class="doc-section">
+                        <h3>Operaciones Básicas</h3>
+                        <ul>
+                            <li><strong>Suma y Resta:</strong> Requiere mismas dimensiones (A.shape == B.shape).</li>
+                            <li><strong>Multiplicación:</strong> Requiere columnas de A == filas de B. Uso de <code>np.dot(A, B)</code> o <code>A @ B</code>.</li>
+                            <li><strong>Escalar:</strong> <code>resultado = escalar * A</code>.</li>
+                        </ul>
+                    </div>
+
+                    <div class="doc-section">
+                        <h3>Operaciones Avanzadas</h3>
+                        <pre><code># Transpuesta
+transpuesta = A.T
+
+# Determinante (Matriz cuadrada)
+det = np.linalg.det(A)
+
+# Inversa (Matriz cuadrada y no singular)
+if np.linalg.det(A) != 0:
+    inversa = np.linalg.inv(A)</code></pre>
+                    </div>
+                    
+                    <div class="doc-section">
+                        <h3>Programa Interactivo (Ejemplo)</h3>
+                        <p>El documento incluye un script completo con un menú principal que permite al usuario seleccionar la operación a realizar (Suma, Resta, Multiplicación, etc.) e ingresar los datos por teclado.</p>
+                    </div>
+                </div>
+            `;
+
             function cargarContenido(pestana) {
                 let html = '';
 
-                // PESTAÑA COMANDOS CLASE 9 (la solicitada)
                 if (pestana === 'clase9') {
                     html = `
                         <div class="card-content">
                             <h2 style="color: #134b46; font-size: 2.2rem; margin-bottom: 0.25rem; border-left: 12px solid #3da58a; padding-left: 1rem;">📌 comandos clase 9</h2>
-                            <p style="color: #2d6b62; margin-bottom: 1.2rem; font-size: 1.2rem;">frecuentes en bio-python — haz clic en cualquier comando para copiar (simulado)</p>
-                            <div class="comandos-cuadro" id="comandosContainer">
-                                <span>print(.)</span>
-                                <span>print(f".")</span>
-                                <span>input()</span>
-                                <span>float(.)</span>
-                                <span>int(.)</span>
-                                <span>array(.)</span>
-                                <span>numpy</span>
-                                <span>import</span>
-                                <span>math</span>
-                                <span>for</span>
+                            <p style="color: #2d6b62; margin-bottom: 1.2rem; font-size: 1.2rem;">frecuentes en bio-python</p>
+                            <div class="comandos-cuadro">
+                                <span>print(.)</span><span>input()</span><span>float(.)</span><span>int(.)</span>
+                                <span>array(.)</span><span>numpy</span><span>import</span><span>math</span><span>for</span>
                             </div>
-                            <p style="margin-top: 1.8rem; font-size: 1rem; color: #3f6a61; background: #e3f3ed; padding: 0.6rem 1.2rem; border-radius: 40px;">
-                                ⚡ cada comando es esencial en la clase 9 · énfasis en numpy y estructuras de control
-                            </p>
                         </div>
                     `;
                 } 
                 else if (pestana === 'clase8') {
-                    html = `
-                        <div class="card-content placeholder-tab">
-                            🧪 clase 8: introducción a secuencias
-                            <p>contenido en construcción: manipulación de cadenas, ADN, complemento reverso</p>
-                        </div>
-                    `;
+                    html = `<div class="card-content placeholder-tab">🧪 clase 8: introducción a secuencias<p>contenido en construcción</p></div>`;
                 }
                 else if (pestana === 'clase10') {
-                    html = `
-                        <div class="card-content placeholder-tab">
-                            ⚙️ clase 10: archivos y visualización
-                            <p>lectura de archivos fasta, matplotlib básico, histogramas</p>
-                        </div>
-                    `;
+                    html = `<div class="card-content placeholder-tab">⚙️ clase 10: archivos y visualización<p>contenido en construcción</p></div>`;
                 }
                 else if (pestana === 'ejemplos') {
+                    html = `<div class="card-content placeholder-tab">📋 ejemplos bioinformática<p>contenido en construcción</p></div>`;
+                }
+                // --- NUEVA PESTAÑA LÓGICA ---
+                else if (pestana === 'entrega2027') {
                     html = `
-                        <div class="card-content placeholder-tab">
-                            📋 ejemplos bioinformática
-                            <p>traducción de proteínas, búsqueda de motivos, arrays con numpy</p>
+                        <div class="card-content">
+                            <h2 style="color: #134b46; font-size: 2rem; margin-bottom: 1rem; text-align:center;">Entrega viernes 27 de febrero de 2027</h2>
+                            
+                            <!-- Submenú interno -->
+                            <div class="internal-submenu">
+                                <button class="active-sub" onclick="showPdf('pdf1', this)">Guía Condicionales</button>
+                                <button onclick="showPdf('pdf2', this)">Operaciones Matrices</button>
+                            </div>
+
+                            <!-- Contenedores de PDFs -->
+                            <div id="pdf-container">
+                                <div id="pdf1" class="pdf-viewer">
+                                    ${pdf1Content}
+                                </div>
+                                <div id="pdf2" class="pdf-viewer" style="display:none;">
+                                    ${pdf2Content}
+                                </div>
+                            </div>
                         </div>
                     `;
-                }
-                else {
-                    // fallback (nunca debería pasar)
-                    html = `<div class="card-content">selecciona una clase</div>`;
                 }
 
                 contenidoPanel.innerHTML = html;
-
-                // (opcional) añadir pequeño efecto a los comandos de la clase 9 para "copiar" al hacer click (simula interacción)
-                if (pestana === 'clase9') {
-                    setTimeout(() => {
-                        const comandos = document.querySelectorAll('#comandosContainer span');
-                        comandos.forEach(cmd => {
-                            cmd.addEventListener('click', function(e) {
-                                // efecto visual simple: cambia color y muestra alerta educativa
-                                this.style.backgroundColor = '#3b8b7a';
-                                this.style.color = '#fff9d7';
-                                setTimeout(() => {
-                                    this.style.backgroundColor = '';
-                                    this.style.color = '';
-                                }, 200);
-                                // Podría copiarse al portapapeles, pero por simplicidad mostramos mensaje amigable
-                                alert(`Comando "${this.innerText}" seleccionado (simulación de copia)`);
-                            });
-                        });
-                    }, 20);
-                }
             }
 
-            // Función para cambiar pestaña activa en el menú
+            // Función global para el submenú de la nueva pestaña
+            window.showPdf = function(id, btn) {
+                // Ocultar todos los pdfs
+                document.querySelectorAll('.pdf-viewer').forEach(el => el.style.display = 'none');
+                // Mostrar el seleccionado
+                document.getElementById(id).style.display = 'block';
+                
+                // Actualar botones activos
+                const parent = btn.parentElement;
+                parent.querySelectorAll('button').forEach(b => b.classList.remove('active-sub'));
+                btn.classList.add('active-sub');
+            };
+
             function activarBoton(botonSeleccionado) {
-                menuBotones.forEach(btn => {
-                    btn.classList.remove('active');
-                });
+                menuBotones.forEach(btn => btn.classList.remove('active'));
                 botonSeleccionado.classList.add('active');
             }
 
-            // Event listeners para cada botón del menú
             menuBotones.forEach(boton => {
                 boton.addEventListener('click', function(e) {
                     e.preventDefault();
@@ -375,49 +491,13 @@
                 });
             });
 
-            // Cargar por defecto la pestaña "comandos clase 9" (activa por marcado HTML pero aseguramos)
-            // También sincronizamos la clase active del botón correspondiente.
-            // Por si acaso, limpiamos y forzamos.
+            // Carga inicial
             const botonClase9 = document.querySelector('.tab-button[data-tab="clase9"]');
             if (botonClase9) {
                 activarBoton(botonClase9);
                 cargarContenido('clase9');
-            } else {
-                // plan de emergencia
-                cargarContenido('clase9');
             }
-
-            // Pequeño extra: hacer que los botones del menú tengan un ícono más coherente (ya está en el HTML)
         })();
     </script>
-
-    <!-- Ajuste adicional: si se quiere que los comandos luzcan mejor en móvil o hover, mantenemos estilo adicional -->
-    <style>
-        /* pequeño detalle para hacer más interactivo el cuadro de comandos */
-        .comandos-cuadro span {
-            cursor: pointer;
-            user-select: none;
-            transition: all 0.1s;
-        }
-        .comandos-cuadro span:active {
-            background: #1b6b5e;
-            transform: scale(0.97);
-        }
-        /* Mejora de scroll en el panel */
-        .content-panel::-webkit-scrollbar {
-            width: 12px;
-        }
-        .content-panel::-webkit-scrollbar-track {
-            background: #c9e2db;
-        }
-        .content-panel::-webkit-scrollbar-thumb {
-            background: #27735e;
-            border-radius: 10px;
-            border: 2px solid #c6ede2;
-        }
-        .sidebar-nav::-webkit-scrollbar {
-            width: 6px;
-        }
-    </style>
 </body>
 </html>
